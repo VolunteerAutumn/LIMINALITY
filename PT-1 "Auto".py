@@ -25,21 +25,35 @@ class Auto:
 
     def apply_discount(self, discount_percentage):
         if 0 <= discount_percentage <= 100:
-            discount_amount = self.price * (discount_percentage / 100)
-            self.price -= discount_amount
-            print(f"Discount of {discount_percentage}% applied. New price: ${self.price:.2f}")
+            self.price -= self.price * (discount_percentage / 100)
+            print(f"New price: ${self.price:.2f}")
         else:
-            print("Invalid discount percentage. Please enter a value between 0 and 100.")
+            print("Invalid discount.")
 
     def __str__(self):
-        return (f"Model: {self.model}, Year: {self.year}, Make: {self.make}, "
-                f"Engine: {self.engine_volume}L, Color: {self.color}, Price: ${self.price:.2f}")
+        return f"{self.make} {self.model} ({self.year}), {self.color} - ${self.price:.2f}"
+
+    def __eq__(self, other):
+        if isinstance(other, Auto):
+            return self.price == other.price
+        return NotImplemented
+
+    def __lt__(self, other):
+        if isinstance(other, Auto):
+            return self.year < other.year
+        return NotImplemented
+
+    def __add__(self, value):
+        if isinstance(value, (int, float)):
+            return Auto(self.model, self.year, self.make, self.engine_volume, self.color, self.price + value)
+        return NotImplemented
+
 
 if __name__ == "__main__":
-    auto = Auto("", 0, "", 0.0, "", 0.0)
-    auto.input_data()
-    auto.display_data()
+    car1 = Auto("Yaris", 2007, "Toyota", 1.5, "Black", 10000)
+    car2 = Auto("Camry", 2020, "Toyota", 2.5, "White", 25000)
     
-    discount = float(input("Enter discount percentage to apply: "))
-    auto.apply_discount(discount)
-    print(auto)
+    print(car1)
+    print(car1 == car2)
+    print(car1 < car2)
+    print(car1 + 5000)
