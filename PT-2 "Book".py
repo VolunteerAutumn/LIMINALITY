@@ -29,16 +29,30 @@ class Book:
     def is_classic(self):
         return self.year < 1950
 
+    def __str__(self):
+        return f"'{self.title}' by {self.author} ({self.year}) - ${self.price:.2f}"
+
+    def __eq__(self, other):
+        if isinstance(other, Book):
+            return self.title == other.title and self.author == other.author
+        return NotImplemented
+
+    def __lt__(self, other):
+        if isinstance(other, Book):
+            return self.year < other.year
+        return NotImplemented
+
+    def __add__(self, value):
+        if isinstance(value, (int, float)):
+            return Book(self.title, self.year, self.publisher, self.genre, self.author, self.price + value)
+        return NotImplemented
+
 
 if __name__ == "__main__":
-    book = Book("", 0, "", "", "", 0.0)
-    book.input_data()
-    book.display_data()
-
-    discount = float(input("Enter discount percentage: "))
-    book.apply_discount(discount)
-
-    if book.is_classic():
-        print("This book is a classic.")
-    else:
-        print("This book is not a classic.")
+    book1 = Book("War and Peace", 1869, "The Russian Messenger", "Novel", "Leo Tolstoy", 20.00)
+    book2 = Book("1984", 1949, "Secker & Warburg", "Dystopian", "George Orwell", 15.00)
+    
+    print(book1)
+    print(book1 == book2)
+    print(book2 < book1)
+    print(book1 + 5)
